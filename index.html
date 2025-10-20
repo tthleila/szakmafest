@@ -2,9 +2,9 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>1. Mátészalkai SzakmaFeszt</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
     <style>
         /* 🌞 SzakmaFeszt — Világos, fesztiválos egységes dizájn (fekete betűszín) */
         body {
@@ -426,6 +426,7 @@
             opacity: 1;
             transform: translateY(0);
         }
+
         #floating-bg {
             position: fixed;
             top: 0;
@@ -459,8 +460,40 @@
                 opacity: 0;
             }
         }
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
 
-        
+            .modal img {
+                max-width: 90%;
+                max-height: 90%;
+                border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .close:hover {
+                color: #ffcc80;
+            }
     </style>
 </head>
 <body>
@@ -471,22 +504,21 @@
         <h1>Üdvözlünk az 1. Mátészalkai SzakmaFeszt oldalán</h1>
         <p><em>"Fedezd fel a jövőd szakmáit!"</em></p>
         <div class="slideshow">
-            <div class="slide active"><img src="Tömeg1.jpg" alt="Tömeg a fesztiválon"></div>
-            <div class="slide"><img src="Tömeg3.jpg" alt="További fesztivál kép"></div>
-            <div class="slide"><img src="Színpad1.jpg" alt="Színpad a fesztiválon"></div>
-            <div class="slide"><img src="Tömeg7.jpg" alt="Részvétel a fesztiválon"></div>
+            <div class="slide active"><img src="Tömeg1.jpg" alt="Kép 1"></div>
+            <div class="slide"><img src="Tömeg2.jpg" alt="Kép 2"></div>
+            <div class="slide"><img src="Színpad1.jpg" alt="Kép 3"></div>
+            <div class="slide"><img src="Tömeg3.jpg" alt="Kép 4"></div>
         </div>
-        <section id="cel" class="fade-up">
-            <div class="container">
-                <h2>Rendezvény célja</h2>
-                <p>
-                    A 1. Mátészalkai SzakmaFeszt célja, hogy egy helyre gyűjtse a régió meghatározó vállalkozásait,
-                    oktatási intézményeit és szakembereit. Az esemény lehetőséget teremt a tapasztalatcserére,
-                    az új technológiák és fejlesztések bemutatására, valamint a fiatalok pályaválasztásának támogatására.
-                </p>
-            </div>
-        </section>
-
+         <section id="cel" class="fade-up">
+                <div class="container">
+                    <h2>Rendezvény célja</h2>
+                    <p>
+                        A 1. Mátészalkai SzakmaFeszt célja, hogy egy helyre gyűjtse a régió meghatározó vállalkozásait,
+                        oktatási intézményeit és szakembereit. Az esemény lehetőséget teremt a tapasztalatcserére,
+                        az új technológiák és fejlesztések bemutatására, valamint a fiatalok pályaválasztásának támogatására.
+                    </p>
+                </div>
+            </section>
     </header>
 
     <!-- ALAPRAJZ -->
@@ -504,22 +536,22 @@ Email: eszegimi@gmail.com" onclick="location.href='#ceg1'">
                 <div class="ceg-box blue" data-info="MSZC Buday Nagy Antal Technikum
 Cím: 4320 Nagykálló, Korányi Frigyes út 27.
 Email: nagykallo.budai@gmail.com" onclick="location.href='#ceg2'">
-                    MSZC Buday Nagy Antal Technikum
+                    MSZC Buda Nagy Antal Technikum
                 </div>
                 <div class="ceg-box red" data-info="Mátészalka Gépészeti Technikum
 Cím: 4700 Mátészalka, Kölcsey u. 12.
 Email: mszgepesz@gmail.com" onclick="location.href='#ceg3'">
-                    MSZC Gépészeti Technikum és Kollégium
+                    Mátészalka Gépész
                 </div>
                 <div class="ceg-box red" data-info="Mátészalka Gépészeti Technikum
 Cím: 4700 Mátészalka, Kölcsey u. 12.
 Email: titkarsag@gepeszeti.hu" onclick="location.href='#ceg4'">
-                    MSZC Gépészeti Technikum és Kollégium
+                    Mátészalka Gépész
                 </div>
                 <div class="ceg-box blue" data-info="Déri Miksa Technikum
-Cím: 4700 Mátészalka, Baross László u. 11
+Cím:  4700 Mátészalka, Baross László u. 11
 Kapcsolat: derimiksa@iskola.hu" onclick="location.href='#ceg5'">
-                    MSZC  Déri Miksa Technikum, Szakképző Iskola és Kollégium
+                    Déri Miksa
                 </div>
             </div>
 
@@ -536,7 +568,7 @@ Email: webshop@nobilis.hu" onclick="location.href='#ceg7'">
                     NOBILIS
                 </div>
                 <div class="ceg-box cyan" data-info="Szatmár Optika Kft.
-Cím: 4700 Mátészalka, Curtis utca 1
+Cím: 4400 Mátészalka, Kossuth tér 5.
 Email: info@szatmaroptika.hu" onclick="location.href='#ceg8'">
                     Szatmár Optika Kft.
                 </div>
@@ -545,17 +577,18 @@ Cím: 4700 Mátészalka, Ipari út 16.
 Email: hr@momzrt.hu" onclick="location.href='#ceg9'">
                     MOM
                 </div>
-                <div class="ceg-box cyan" data-info="Munka.hu" 
-                     onclick="location.href='#ceg10'">
+                <div class="ceg-box cyan" data-info="Munka.hu
+Cím: 4400 Mátészalka, Állás utca 3.
+Email: info@munka.hu" onclick="location.href='#ceg10'">
                     Munka.hu
                 </div>
             </div>
 
             <!-- 3. oszlop -->
             <div class="column line">
-                <div class="ceg-box blue" data-info="ZEISS
-Cím: 4700 Mátészalka, Ipari út 16,
-Email: hungary@vision.zeiss.com " onclick="location.href='#ceg11'">
+                <div class="ceg-box blue" data-info=" ZEISS
+                     Cím: Mátészalka, Ernst Abbe utca 1-2, 4700
+Email: hr@zeiss.com" onclick="location.href='#ceg11'">
                     ZEISS
                 </div>
                 <div class="ceg-box purple" data-info="Parmen
@@ -570,7 +603,7 @@ Email: vevoszolgalat@frieslandcampina.com" onclick="location.href='#ceg13'">
                 </div>
                 <div class="ceg-box darkblue" data-info="HOYA
 Cím: 4700 Mátészalka, Ipari út 18.
-" onclick="location.href='#ceg14'">
+Email: info@hoya.com" onclick="location.href='#ceg14'">
                     HOYA
                 </div>
                 <div class="ceg-box green" data-info="MSG Szerelvénygyártó Kft.
@@ -579,13 +612,13 @@ Email: msgkft@msgkft.com" onclick="location.href='#ceg15'">
                     MSG
                 </div>
                 <div class="ceg-box orange" data-info="McDonald’s
-Cím: 4700 Mátészalka, Alkotmány út 1.
-" onclick="location.href='#ceg16'">
+Cím: 4700 Mátészalka, Szabolcs utca 1.
+Email: kapcsolat@mcdonalds.hu" onclick="location.href='#ceg16'">
                     McDonald’s
                 </div>
                 <div class="ceg-box green" data-info="ÉASZC Baross László
-Cím: 4700 Mátészalka, Baross László út 12-14.
-Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
+Cím: 4700 Mátészalka, Baross László út 12-14
+Email: info@baross.hu" onclick="location.href='#ceg17'">
                     ÉASZC Baross László
                 </div>
             </div>
@@ -610,8 +643,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('plakát1.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand1.jpg','stand2.jpg','stand3.jpg','stand4.jpg','stand5.jpg','stand6.jpg'])">Stand képek</button>
+                <button onclick="openModal('szorolapok/esze1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['esze2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -627,8 +660,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('plakát.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('budai1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['budai2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -640,12 +673,12 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             <p>
                 <strong>Kapcsolattartó:</strong> Titkárság<br>
                 <strong>Tel:</strong> (44) 500-185 és (44) 502-944<br>
-                <strong>Email:</strong> mszgepesz@gmail.com és titkarsag@gepeszeti.hu
+                <strong>Email:</strong> mszgepesz@gmail.com
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('gepesz1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['gepesz2.jpg','gepesz3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -657,31 +690,29 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             <p>
                 <strong>Kapcsolattartó:</strong> Titkárság<br>
                 <strong>Tel:</strong> (44) 500-185 és (44) 502-944<br>
-                <strong>Email:</strong>  mszgepesz@gmail.com és titkarsag@gepeszeti.hu
+                <strong>Email:</strong> titkarsag@gepeszeti.hu
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('gepesz1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['gepesz2.jpg','gepesz3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
 
-        <!-- DÉRI MIKSA cég -->
+        <!-- DÉRI cég -->
         <div class="ceg" id="ceg5">
-            <h3>MSZC Déri Miksa Technikum, Szakképző Iskola és Kollégium</h3>
-            <p><strong>Cím:</strong> 4700  Mátészalka, Baross László u. 11</p>
+            <h3>Déri Miksa Technikum</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Baross László u. 11</p>
             <p>
                 <strong>Kapcsolattartó:</strong> Titkárság<br>
-                <strong>Tel:</strong> +36 44312657<br>
-                <strong>Email:</strong> mszc.derimiksa@gmail.com
-
-
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> derimiksa@iskola.hu
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('déri1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['déri2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -697,8 +728,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('buntetes1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['buntetes2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -706,16 +737,16 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- NOBILIS cég -->
         <div class="ceg" id="ceg7">
             <h3>NOBILIS</h3>
-            <p><strong>Cím:</strong>  4700 Mátészalka, Almáskert utca 14</p>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Almáskert u 14</p>
             <p>
-                <strong>Kapcsolattartó:</strong>HR<br>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
                 <strong>Tel:</strong> +36 30 653 8320<br>
-                <strong>Email:</strong>  webshop@nobilis.hu
+                <strong>Email:</strong> webshop@nobilis.hu
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('nobilis1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['nobilis2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -723,16 +754,16 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- SZATMÁROPTIKA cég -->
         <div class="ceg" id="ceg8">
             <h3>Szatmár optika KFT.</h3>
-            <p><strong>Cím:</strong> 4700  Mátészalka, Curtis utca 1.</p>
+            <p><strong>Cím:</strong> 4400 Mátészalka, Kossuth tér 5.</p>
             <p>
-                <strong>Kapcsolattartó:</strong>HR<br>
-                <strong>Tel:</strong> (06 44) 500 915<br>
-                <strong>Email:</strong> cv@szatmaroptika.hu
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@szatmaroptika.hu
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('szatmaro1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['szatmaro2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -740,7 +771,7 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- MOM cég -->
         <div class="ceg" id="ceg9">
             <h3>MOM</h3>
-            <p><strong>Cím:</strong> 4700 Mátészalka, Ipari út 16.</p>
+            <p><strong>Cím:</strong> Mátészalka, Ipari út 16, 4700</p>
             <p>
                 <strong>Kapcsolattartó:</strong> HR<br>
                 <strong>Tel:</strong> +36 44 502 105<br>
@@ -748,8 +779,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('mom1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['rendorseg2.jpg','rendorseg3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -757,16 +788,16 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- MUNKA.HU cég -->
         <div class="ceg" id="ceg10">
             <h3>Munka.hu</h3>
+            <p><strong>Cím:</strong> 4400 Mátészalka, Állás utca 3.</p>
+            <p>
+                <strong>Kapcsolattartó:</strong> Titkárság<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@munka.hu
+            </p>
 
-            <!--<p>
-                            <strong>Kapcsolattartó:</strong> Nagy Anna<br>
-                            <strong>Tel:</strong> +36 30 987 6543<br>
-                            <strong>Email:</strong> hr@ceg2.hu
-                        </p>
-            -->
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('munka1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['munka2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -774,16 +805,16 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- ZEISS cég -->
         <div class="ceg" id="ceg11">
             <h3>ZEISS</h3>
-            <p><strong>Cím:</strong>4700 Mátészalka, Ernst Abbe utca 1-2</p>
+            <p><strong>Cím:</strong> Mátészalka, Ernst Abbe utca 1-2, 4700</p>
             <p>
-                <strong>Kapcsolattartó:</strong>HR<br>
+                <strong>Kapcsolattartó:</strong> HR<br>
                 <strong>Tel:</strong> +36 44 501194<br>
-                <!--<strong>Email:</strong> hr@ceg2.hu-->
+                <strong>Email:</strong> hr@zeiss.com
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('zeiss3.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['zeiss1.jpg','zeiss2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -800,7 +831,7 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
 
             <div class="mini-menu">
                 <button onclick="openModal('parmen1.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="showSlideshow(['parmen2.jpg','parmen3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -816,8 +847,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('pottyos1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['pottyos2.jpg','pottyos3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -825,16 +856,16 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- HOYA cég -->
         <div class="ceg" id="ceg14">
             <h3>Hoya</h3>
-            <p><strong>Cím:</strong>4700 Mátészalka, Ipari út 18, 4700</p>
+            <p><strong>Cím:</strong> Mátészalka, Ipari út 18, 4700</p>
             <p>
                 <strong>Kapcsolattartó:</strong> HR<br>
-                <strong>Tel:</strong> (06 44) 418 200<br>
-                <!--<strong>Email:</strong> hr@ceg2.hu-->
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@hoya.com
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('hoya1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['hoya2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -850,8 +881,8 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('msg1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['msg2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
@@ -859,45 +890,37 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
         <!-- MCDONALDS cég -->
         <div class="ceg" id="ceg16">
             <h3>McDonald's</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Szabolcs utca 1.</p>
             <p>
-                <strong>Cím:</strong> 4700 Mátészalka,Alkotmány utca 1/A
+                <strong>Kapcsolattartó:</strong> Vevőszolgálat<br>
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> kapcsolat@mcdonalds.hu
             </p>
-            <!--  <p>
-                        <strong>Kapcsolattartó:</strong> Nagy Anna<br>
-                <strong>Tel:</strong> +36 30 987 6543<br>
-                <strong>Email:</strong> hr@ceg2.hu
-            </p>-->
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('meki1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['meki2.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
 
         <!-- BAROSS cég -->
         <div class="ceg" id="ceg17">
-            <h3>
-                ÉASzc Baross László Mezőgazdasági Technikum, Szakképző Iskola és Kollégium
-
-            </h3>
-            <p>
-                <strong>Cím:</strong>4700 Mátészalka, Baross László út 12-14.
-
-            </p>
+            <h3>ÉASZC Baross László</h3>
+            <p><strong>Cím:</strong> 4700 Mátészalka, Baross László út 12-14</p>
             <p>
                 <strong>Kapcsolattartó:</strong> Titkárság<br>
-                <strong>Tel:</strong>30/465-37-54
-                <br>
-                <strong>Email:</strong> baross.titkarsag@easzc.hu
+                <strong>Tel:</strong> (44) 500-185<br>
+                <strong>Email:</strong> info@baross.hu
             </p>
 
             <div class="mini-menu">
-                <button onclick="openModal('szorolap2.jpg')">Szórólap</button>
-                <button onclick="showSlideshow(['stand3.jpg','stand4.jpg'])">Stand képek</button>
+                <button onclick="openModal('baross1.jpg')">Szórólap</button>
+                <button onclick="showSlideshow(['baross2.jpg','baross3.jpg'])">Stand képek</button>
             </div>
             <a href="#alaprajz" class="back-to-top">⬆ Vissza az alaprajzhoz</a>
         </div>
+
     </section>
 
     <!-- MODAL -->
@@ -1019,6 +1042,7 @@ Email: baross.titkarsag@easzc.hu" onclick="location.href='#ceg17'">
             floatingBg.appendChild(bubble);
         }
     </script>
+
 
 </body>
 </html>
